@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>展会 CRM v1.0</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-glow page-glow-a" aria-hidden="true"></div>
+    <div class="page-glow page-glow-b" aria-hidden="true"></div>
+    <div class="grid-noise" aria-hidden="true"></div>
+    <div class="scroll-progress" aria-hidden="true">
+      <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+    </div>
+
+    <header class="hero reveal">
+      <div class="hero-copy">
+        <p class="eyebrow">展会CRM v1.0</p>
+        <h1>展会 CRM 一期建设逻辑与评分机制</h1>
+        <p class="hero-summary">
+          目的：解决展会线索来源复杂、表头不统一、质量难判断的问题。
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#background">查看项目背景</a>
+          <a class="button button-secondary" href="#cases">查看案例</a>
+        </div>
+      </div>
+
+      <aside class="hero-board">
+        <div class="hero-board-top">
+          <span class="status-dot"></span>
+          <span>核心结论</span>
+        </div>
+        <div class="hero-metrics hero-metrics-compact">
+          <article class="metric-card">
+            <strong>导入</strong>
+            <span>标准化</span>
+          </article>
+          <article class="metric-card">
+            <strong>清洗</strong>
+            <span>评级</span>
+          </article>
+          <article class="metric-card">
+            <strong>复核</strong>
+            <span>分配</span>
+          </article>
+          <article class="metric-card">
+            <strong>复盘</strong>
+            <span>闭环</span>
+          </article>
+        </div>
+        <div class="hero-note">
+          <p>价值</p>
+          <strong>让展会线索成为可管理、可分配、可跟进、可复盘的销售资产。</strong>
+        </div>
+      </aside>
+    </header>
+
+    <div class="experience-shell experience-shell-wide">
+      <nav class="section-nav reveal" aria-label="页面导航">
+        <div class="nav-frame">
+          <p class="nav-title">目录</p>
+          <a class="nav-link active" href="#background">01 项目背景</a>
+          <a class="nav-link" href="#goal">02 一期目标</a>
+          <a class="nav-link" href="#flow">03 系统主流程</a>
+          <a class="nav-link" href="#modules">04 管理端一期模块</a>
+          <a class="nav-link" href="#excel-analysis">05 原始 Excel 表分析</a>
+          <a class="nav-link" href="#expo-analysis">06 单场展会分析</a>
+          <a class="nav-link" href="#scoring">07 单条线索评分系统</a>
+          <a class="nav-link" href="#cases">08 案例</a>
+          <a class="nav-link" href="#display">09 页面如何显示评分结果</a>
+          <a class="nav-link" href="#boundary">10 第一阶段边界</a>
+        </div>
+      </nav>
+
+      <main class="content-stack">
+        <section class="panel reveal" id="background">
+          <div class="panel-head">
+            <p class="eyebrow">01 项目背景</p>
+            <h2>展会线索来自不同国家、不同语言、不同平台</h2>
+            <p>
+              Excel 表头和字段完整度不统一。直接交给销售，优先级、分配依据和展会复盘都会失效。
+            </p>
+          </div>
+
+          <div class="data-table">
+            <div class="data-row data-head">
+              <span>当前问题</span>
+              <span>造成影响</span>
+            </div>
+            <div class="data-row">
+              <span>表头不统一</span>
+              <span>韩国、美国、日本等展会表格字段不同，数据难以合并。</span>
+            </div>
+            <div class="data-row">
+              <span>数据质量不稳定</span>
+              <span>重复、缺字段、无效联系人、国家不明确会影响销售判断。</span>
+            </div>
+            <div class="data-row">
+              <span>没有统一评级</span>
+              <span>销售无法判断优先级，市场无法判断展会质量。</span>
+            </div>
+            <div class="data-row">
+              <span>缺少跟进闭环</span>
+              <span>线索是否分配、是否接收、是否转商机难追踪。</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel reveal" id="goal">
+          <div class="panel-head">
+            <p class="eyebrow">02 一期目标：先做管理端</p>
+            <h2>任何一份展会 Excel 导入后，都能变成标准化线索表</h2>
+            <p>
+              输出要求：可评分、可分级、可复核、可分配销售。销售端第二阶段再完善，一期先预留团队、权限和分配字段。
+            </p>
+          </div>
+
+          <div class="statement-block">
+            <p>前期：第一期先搭管理端，跑通展会线索处理闭环。</p>
+            <p>流程：导入、标准化、清洗、评级、复核、分配、复盘。</p>
+            <p>机制：S/A/B/C 主等级 + 补偿标签 + 风险标签 + 人工复核。</p>
+          </div>
+        </section>
+
+        <section class="panel reveal" id="flow">
+          <div class="panel-head">
+            <p class="eyebrow">03 其中系统主流程</p>
+            <h2>流程顺序固定，评分在标准化和清洗之后</h2>
+            <p>原始表先识别，再映射，再进入评分。单场看板参与复盘，不参与单条评分。</p>
+          </div>
+
+          <div class="data-table">
+            <div class="data-row data-head data-row-3">
+              <span>流程步骤</span>
+              <span>系统动作</span>
+              <span>是否进入评分</span>
+            </div>
+            <div class="data-row data-row-3">
+              <span>1. 原始 Excel</span>
+              <span>上传韩国 AW、美国 MODEX、日本 IREX 等原始表。</span>
+              <span>否</span>
+            </div>
+            <div class="data-row data-row-3">
+              <span>2. 原始字段识别</span>
+              <span>识别 Sheet、表头、语言、字段缺失和异常字段。</span>
+              <span>否</span>
+            </div>
+            <div class="data-row data-row-3">
+              <span>3. 字段映射</span>
+              <span>把不同表头映射为统一标准字段。</span>
+              <span>准备评分</span>
+            </div>
+            <div class="data-row data-row-3">
+              <span>4. 单场展会分析</span>
+              <span>按客户类型、行业、国家、产品兴趣、资本规模做看板复盘。</span>
+              <span>不进入评分</span>
+            </div>
+            <div class="data-row data-row-3">
+              <span>5. 单条线索评分</span>
+              <span>根据评分维度计算基础分。</span>
+              <span>进入评分</span>
+            </div>
+            <div class="data-row data-row-3">
+              <span>6. 标签补偿 / 风险修正</span>
+              <span>识别高意向备注、预算、Demo需求，以及竞品、供应商等风险。</span>
+              <span>影响推荐等级</span>
+            </div>
+            <div class="data-row data-row-3">
+              <span>7. 人工复核</span>
+              <span>管理员确认最终 S/A/B/C 等级和是否进入销售端。</span>
+              <span>最终确认</span>
+            </div>
+            <div class="data-row data-row-3">
+              <span>8. 销售分配</span>
+              <span>根据销售负责国家和地区进行分配。</span>
+              <span>否</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel reveal" id="modules">
+          <div class="panel-head">
+            <p class="eyebrow">04 管理端一期模块</p>
+            <h2>管理端一期围绕五个模块搭建</h2>
+            <p>核心目标：管理员把原始展会表格处理成销售可用线索。</p>
+          </div>
+
+          <div class="data-table">
+            <div class="data-row data-head">
+              <span>模块</span>
+              <span>解决的问题</span>
+            </div>
+            <div class="data-row">
+              <span>首页总览看板</span>
+              <span>看所有展会线索处理进度、待处理批次、待复核线索、待分配线索和等级分布。</span>
+            </div>
+            <div class="data-row">
+              <span>展会项目管理</span>
+              <span>每场展会作为独立项目管理，并查看客户类型、行业、分级、国家地区、产品兴趣、企业资本规模。</span>
+            </div>
+            <div class="data-row">
+              <span>Excel 导入页</span>
+              <span>上传表格并做导入前初筛：识别 Sheet、表头、语言、关键字段缺失和异常字段。</span>
+            </div>
+            <div class="data-row">
+              <span>线索处理工作台</span>
+              <span>字段映射、异常归类、清洗策略、系统评级、人工复核和销售分配放在同一页面。</span>
+            </div>
+            <div class="data-row">
+              <span>销售团队管理</span>
+              <span>管理销售账号、负责国家地区和线索权限；统一登录后管理员进管理端。</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel reveal" id="excel-analysis">
+          <div class="panel-head">
+            <p class="eyebrow">05 原始 Excel 表分析</p>
+            <h2>三类展会表结构不同，进入同一套标准化逻辑</h2>
+            <p>强字段决定评分入口，短板决定补偿和复核策略。</p>
+          </div>
+
+          <div class="data-table">
+            <div class="data-row data-head data-row-5">
+              <span>展会表</span>
+              <span>表格类型</span>
+              <span>原始表可用强字段</span>
+              <span>主要短板</span>
+              <span>对后续评分的启发</span>
+            </div>
+            <div class="data-row data-row-5">
+              <span>韩国 AW</span>
+              <span>展会登记画像型</span>
+              <span>买家身份、行业分类、职级、部门、机器人 / RPA 兴趣、物流系统兴趣、参观目的。</span>
+              <span>预算、采购周期弱；真实所属国家不稳定；关注国家不能当作客户所属国家。</span>
+              <span>重点看买家身份、行业、兴趣和参观目的，预算缺失不直接扣死分。</span>
+            </div>
+            <div class="data-row data-row-5">
+              <span>美国 MODEX</span>
+              <span>采购画像型</span>
+              <span>公司类型、工作职能、职位等级、采购角色、采购目的、18个月预算、产品兴趣、Notes。</span>
+              <span>部分字段为空；销售扫码和市场扫码来源需要区分；可能混入供应商和展商。</span>
+              <span>采购角色、预算、产品兴趣和 Notes 是强评分字段。</span>
+            </div>
+            <div class="data-row data-row-5">
+              <span>日本 IREX</span>
+              <span>名片整理型</span>
+              <span>客户类型、行业、行业细分、资本规模、部门、职位、邮箱、公司电话、备注。</span>
+              <span>结构化产品兴趣、采购角色、预算周期不足；备注权重很高。</span>
+              <span>重点看客户类型、行业、企业规模、部门职位和备注关键词。</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel reveal" id="expo-analysis">
+          <div class="panel-head">
+            <p class="eyebrow">06 单场展会分析</p>
+            <h2>单场展会分析用于看板复盘，不直接进入单条评分</h2>
+            <p>分析维度服务于管理视角，评分维度服务于单条线索判断。</p>
+          </div>
+
+          <div class="data-table">
+            <div class="data-row data-head data-row-3">
+              <span>分析维度</span>
+              <span>看什么</span>
+              <span>是否参与单条线索评分</span>
+            </div>
+            <div class="data-row data-row-3">
+              <span>客户类型</span>
+              <span>终端客户、集成商、代理商、供应商、媒体等。</span>
+              <span>可作为评分来源之一，但看板本身不评分。</span>
+            </div>
+            <div class="data-row data-row-3">
+              <span>行业分布</span>
+              <span>3C、半导体、自动化、汽车、物流、家居、新能源等。</span>
+              <span>可作为评分来源之一，但展会占比不影响单条线索。</span>
+            </div>
+            <div class="data-row data-row-3">
+              <span>分级结构</span>
+              <span>S/A/B/C 占比、升级候选、风险线索、待复核数量。</span>
+              <span>这是评分结果汇总，不反向参与评分。</span>
+            </div>
+            <div class="data-row data-row-3">
+              <span>国家 / 地区</span>
+              <span>客户所属国家和地区，用于销售区域分配。</span>
+              <span>一般不参与评分，主要用于分配和复盘。</span>
+            </div>
+            <div class="data-row data-row-3">
+              <span>产品兴趣</span>
+              <span>AMR、AGV、叉取 / AGF、RoboVerse、具身机器人等。</span>
+              <span>可作为评分来源之一。</span>
+            </div>
+            <div class="data-row data-row-3">
+              <span>企业资本规模</span>
+              <span>一期优先使用 Excel 已有字段，外部公开数据后续增强。</span>
+              <span>可作为辅助加分，不单独决定等级。</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel panel-emphasis reveal" id="scoring">
+          <div class="panel-head panel-head-invert">
+            <p class="eyebrow">07 单条线索评分系统</p>
+            <h2>100 分制，主等级、补偿标签、风险标签、人工复核四层并行</h2>
+            <p>基础分只给系统推荐，最终等级由管理员确认。</p>
+          </div>
+
+          <div class="subsection-block">
+            <h3>7.1 评分维度与权重：100分制</h3>
+            <div class="data-table data-table-dark">
+              <div class="data-row data-head data-row-4">
+                <span>评分维度</span>
+                <span>权重</span>
+                <span>评分依据</span>
+                <span>说明</span>
+              </div>
+              <div class="data-row data-row-4">
+                <span>客户身份 / 公司类型</span>
+                <span>15分</span>
+                <span>终端客户、买家、集成商、渠道；展商、供应商、媒体。</span>
+                <span>决定基本有效性。</span>
+              </div>
+              <div class="data-row data-row-4">
+                <span>行业 / 应用场景</span>
+                <span>15分</span>
+                <span>3C、半导体、汽车、物流、制造、自动化、新能源等目标行业。</span>
+                <span>判断场景贴合度。</span>
+              </div>
+              <div class="data-row data-row-4">
+                <span>产品兴趣</span>
+                <span>20分</span>
+                <span>AMR、AGV、叉取 / AGF、RoboVerse、具身机器人、物流系统等。</span>
+                <span>核心评分项之一。</span>
+              </div>
+              <div class="data-row data-row-4">
+                <span>岗位 / 部门 / 职级</span>
+                <span>10分</span>
+                <span>采购、生产、物流、工程、自动化、管理层等相关岗位。</span>
+                <span>判断联系人影响力。</span>
+              </div>
+              <div class="data-row data-row-4">
+                <span>采购 / 合作意图</span>
+                <span>20分</span>
+                <span>购买咨询、导入希望、Demo需求、报价、合作、项目计划等。</span>
+                <span>核心评分项之一。</span>
+              </div>
+              <div class="data-row data-row-4">
+                <span>预算 / 采购规模</span>
+                <span>10分</span>
+                <span>预算、采购周期、采购金额、台数、项目规模。</span>
+                <span>有则加分，没有字段不直接扣死分。</span>
+              </div>
+              <div class="data-row data-row-4">
+                <span>联系方式完整度</span>
+                <span>5分</span>
+                <span>邮箱、电话、手机等是否可用于销售跟进。</span>
+                <span>影响是否进入销售端。</span>
+              </div>
+              <div class="data-row data-row-4">
+                <span>企业资本 / 客户体量</span>
+                <span>5分</span>
+                <span>资本规模、企业体量、重点客户属性。</span>
+                <span>辅助加分，不单独决定等级。</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="subsection-block">
+            <h3>7.2 等级阈值</h3>
+            <div class="grade-grid grade-grid-wide">
+              <article class="grade-card">
+                <span>S</span>
+                <h3>85-100分</h3>
+                <p>高价值线索，优先进入销售端，建议尽快跟进。</p>
+              </article>
+              <article class="grade-card">
+                <span>A</span>
+                <h3>70-84分</h3>
+                <p>有效线索，正常分配销售，进入常规跟进。</p>
+              </article>
+              <article class="grade-card">
+                <span>B</span>
+                <h3>50-69分</h3>
+                <p>培育线索，进入培育池或人工筛选后部分分配。</p>
+              </article>
+              <article class="grade-card">
+                <span>C</span>
+                <h3>0-49分</h3>
+                <p>低价值或无效线索，默认归档或不进入销售端。</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="subsection-block">
+            <h3>7.3 不同展会字段如何进入同一套评分维度</h3>
+            <div class="data-table data-table-dark">
+              <div class="data-row data-head data-row-4">
+                <span>评分维度</span>
+                <span>韩国 AW</span>
+                <span>美国 MODEX</span>
+                <span>日本 IREX</span>
+              </div>
+              <div class="data-row data-row-4">
+                <span>客户身份 / 公司类型</span>
+                <span>个人区分、注册区分、行业分类</span>
+                <span>Reg Category、Company Type</span>
+                <span>CLIENT TYPE、名片来源</span>
+              </div>
+              <div class="data-row data-row-4">
+                <span>行业 / 应用场景</span>
+                <span>行业分类、关注展馆</span>
+                <span>Primary Business、Facility Type</span>
+                <span>INDUSTRY、SEGMENTATION</span>
+              </div>
+              <div class="data-row data-row-4">
+                <span>产品兴趣</span>
+                <span>机器人 / RPA、物流系统</span>
+                <span>Product Interest、Notes</span>
+                <span>メモ 中的 AMR、AGF 等关键词</span>
+              </div>
+              <div class="data-row data-row-4">
+                <span>岗位 / 部门 / 职级</span>
+                <span>职级、负责部门</span>
+                <span>Job Function、Title、Job Level</span>
+                <span>部署、役職</span>
+              </div>
+              <div class="data-row data-row-4">
+                <span>采购 / 合作意图</span>
+                <span>参观目的、购买咨询、寻找合作</span>
+                <span>Purchase Role、Purchase Purpose、Notes</span>
+                <span>メモ 中的 導入希望、デモ希望、資料送る</span>
+              </div>
+              <div class="data-row data-row-4">
+                <span>预算 / 采购规模</span>
+                <span>通常缺失</span>
+                <span>18个月预算</span>
+                <span>資本金、资本规模</span>
+              </div>
+              <div class="data-row data-row-4">
+                <span>联系方式完整度</span>
+                <span>姓名、手机、邮箱</span>
+                <span>姓名、电话、邮箱</span>
+                <span>名前、電子メール、会社電話、携帯電話</span>
+              </div>
+              <div class="data-row data-row-4">
+                <span>企业资本 / 客户体量</span>
+                <span>一般缺失</span>
+                <span>一般缺失，可后续补充</span>
+                <span>資本金、资本规模</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="subsection-block">
+            <h3>7.4 补偿标签与风险标签</h3>
+            <div class="tag-panels">
+              <article class="tag-panel">
+                <h3>补偿标签</h3>
+                <div class="tag-cloud">
+                  <span>意愿购买</span>
+                  <span>预算明确</span>
+                  <span>数量明确</span>
+                  <span>产品需求明确</span>
+                  <span>Demo需求</span>
+                  <span>资料发送</span>
+                  <span>渠道合作</span>
+                  <span>重点客户</span>
+                  <span>关键人</span>
+                  <span>企业规模较大</span>
+                </div>
+              </article>
+              <article class="tag-panel">
+                <h3>风险标签</h3>
+                <div class="tag-cloud tag-cloud-risk">
+                  <span>信息缺失</span>
+                  <span>国家待确认</span>
+                  <span>竞品疑似</span>
+                  <span>供应商疑似</span>
+                  <span>展商线索</span>
+                  <span>重复线索</span>
+                  <span>内部人员</span>
+                  <span>媒体 / 学生</span>
+                  <span>低相关行业</span>
+                  <span>无联系方式</span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel reveal" id="cases">
+          <div class="panel-head">
+            <p class="eyebrow">08 案例</p>
+            <h2>先给初始预览，再给三类典型线索和特殊复核案例</h2>
+            <p>案例部分先展示系统里一条线索如何显示评级结果，再解释不同展会的典型情况。</p>
+          </div>
+
+          <div class="case-preview">
+            <img src="./rating-preview.png" alt="系统内用户评级展示预览图" />
+          </div>
+
+          <div class="hero-actions">
+            <a class="button button-primary" href="./rating-preview.html" target="_blank" rel="noreferrer">打开评级预览页</a>
+          </div>
+
+          <div class="data-table">
+            <div class="data-row data-head data-row-4">
+              <span>案例</span>
+              <span>原始表字段表现</span>
+              <span>基础评分判断</span>
+              <span>补偿 / 风险处理</span>
+            </div>
+            <div class="data-row data-row-4">
+              <span>韩国 AW 示例</span>
+              <span>买家、制造 / 物流相关、关注机器人 / RPA、参观目的包含购买咨询，预算缺失。</span>
+              <span>客户身份、行业、产品兴趣、采购意图得分较高。</span>
+              <span>触发“产品需求明确、采购兴趣”，推荐 A 或 S 候选。</span>
+            </div>
+            <div class="data-row data-row-4">
+              <span>美国 MODEX 示例</span>
+              <span>终端用户；采购角色 Buy / Authorize；18个月预算较高；产品兴趣为 AMR。</span>
+              <span>采购角色、预算、产品兴趣、采购意图均为强字段。</span>
+              <span>无风险时直接高优先级；供应商则转人工复核。</span>
+            </div>
+            <div class="data-row data-row-4">
+              <span>日本 IREX 示例</span>
+              <span>终端 / 集成商；行业相关；有资本规模；メモ 写 AMR導入希望、デモ希望。</span>
+              <span>结构化采购字段不足，基础分可能只到 B / A 边界。</span>
+              <span>备注触发“意愿购买、Demo需求、产品需求明确”，推荐 A 或 S 候选。</span>
+            </div>
+          </div>
+
+          <div class="data-table data-table-spaced">
+            <div class="data-row data-head data-row-3">
+              <span>特殊情况</span>
+              <span>为什么不能自动定级</span>
+              <span>建议系统显示</span>
+            </div>
+            <div class="data-row data-row-3">
+              <span>字段缺失但意向强</span>
+              <span>只按字段完整度会误判为 B / C。</span>
+              <span>基础等级 B；补偿标签；推荐 A 候选；给复核建议。</span>
+            </div>
+            <div class="data-row data-row-3">
+              <span>有兴趣但疑似竞品 / 供应商</span>
+              <span>兴趣强不等于可直接分配销售。</span>
+              <span>基础等级 A；风险标签；复核建议后再分配。</span>
+            </div>
+            <div class="data-row data-row-3">
+              <span>国家 / 地区不明确</span>
+              <span>会影响销售区域分配。</span>
+              <span>风险标签：国家待确认；先确认归属再分配。</span>
+            </div>
+            <div class="data-row data-row-3">
+              <span>联系方式缺失但需求强</span>
+              <span>不能直接归档，也不能直接分配。</span>
+              <span>补偿标签 + 风险标签；待补充信息。</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel reveal" id="display">
+          <div class="panel-head">
+            <p class="eyebrow">09 系统页面最终应该怎么显示评分结果</p>
+            <h2>显示基础分、基础等级、标签、推荐等级和最终等级</h2>
+            <p>底层字段统一，但用途分开：看板复盘、单条评分、补偿修正、最终确认。</p>
+          </div>
+
+          <div class="output-card output-card-light">
+            <div class="output-row">
+              <span>基础分</span>
+              <strong>68分</strong>
+            </div>
+            <div class="output-row">
+              <span>基础等级</span>
+              <strong>B</strong>
+            </div>
+            <div class="output-row">
+              <span>补偿标签</span>
+              <strong>意愿购买 / Demo需求 / 产品需求明确</strong>
+            </div>
+            <div class="output-row">
+              <span>风险标签</span>
+              <strong>联系方式缺失 / 国家待确认</strong>
+            </div>
+            <div class="output-row">
+              <span>推荐等级</span>
+              <strong>A候选</strong>
+            </div>
+            <div class="output-row">
+              <span>最终等级</span>
+              <strong>管理员确认后为 A</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel reveal" id="boundary">
+          <div class="panel-head">
+            <p class="eyebrow">10 第一阶段边界</p>
+            <h2>一期要做与一期暂不做</h2>
+            <p>先完成管理端闭环，再扩展完整销售流程和复杂分析能力。</p>
+          </div>
+
+          <div class="scope-grid">
+            <article class="scope-card scope-card-primary">
+              <h3>一期要做</h3>
+              <ul>
+                <li>管理端</li>
+                <li>展会项目</li>
+                <li>Excel 导入</li>
+                <li>字段映射</li>
+                <li>异常归类</li>
+                <li>评分分级</li>
+                <li>补偿 / 风险标签</li>
+                <li>人工复核</li>
+                <li>销售团队管理</li>
+                <li>销售分配字段预留</li>
+              </ul>
+            </article>
+            <article class="scope-card">
+              <h3>一期暂不做</h3>
+              <ul>
+                <li>完整销售跟进系统</li>
+                <li>正式商机管理</li>
+                <li>报价合同管理</li>
+                <li>邮件自动发送</li>
+                <li>复杂 BI 分析</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
